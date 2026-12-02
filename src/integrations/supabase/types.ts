@@ -30,6 +30,7 @@ export type Database = {
           status: string
           tier: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           company?: string | null
@@ -77,6 +78,7 @@ export type Database = {
           status: string
           timezone: string | null
         }
+        ComputedFields: never
         Insert: {
           country_code?: string | null
           country_name?: string | null
@@ -114,6 +116,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
