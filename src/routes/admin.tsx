@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { Toaster } from "@/components/ui/sonner";
 import { PROJECT_TYPES, slugify, toItem, type PortfolioRow } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/admin")({
@@ -45,6 +46,7 @@ function AdminPage() {
 
   return (
     <section className="pt-40 pb-32 px-6 sm:px-10 min-h-screen">
+      <Toaster />
       <div className="max-w-[1200px] mx-auto">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent mb-4">[ Private ] Studio admin</p>
         {!ready ? null : !session ? <SignIn /> : isAdmin === null ? <p className="text-muted-foreground">Checking access…</p> : !isAdmin ? (
@@ -108,7 +110,7 @@ function Manager({ email }: { email: string }) {
   const unplaced = rows.filter((r) => r[key] == null);
 
   const saveOrder = async (list: PortfolioRow[]) => {
-    const results = await Promise.all(list.map((r, i) => supabase.from("portfolio_projects").update({ [key]: i + 1 }).eq("id", r.id)));
+    const results = await Promise.all(list.map((r, i) => supabase.from("portfolio_projects").update(key === "home_position" ? { home_position: i + 1 } : { work_position: i + 1 }).eq("id", r.id)));
     if (results.some((r) => r.error)) toast.error("Could not save the order");
     await reload();
   };
@@ -120,7 +122,7 @@ function Manager({ email }: { email: string }) {
     saveOrder(list);
   };
   const setPlacement = async (r: PortfolioRow, on: boolean) => {
-    const { error } = await supabase.from("portfolio_projects").update({ [key]: on ? placed.length + 1 : null }).eq("id", r.id);
+    const { error } = await supabase.from("portfolio_projects").update(key === "home_position" ? { home_position: on ? placed.length + 1 : null } : { work_position: on ? placed.length + 1 : null }).eq("id", r.id);
     if (error) toast.error("Could not update"); else if (!on) await saveOrder(placed.filter((p) => p.id !== r.id)); else await reload();
   };
   const remove = async (r: PortfolioRow) => {
