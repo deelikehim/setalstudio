@@ -7,8 +7,10 @@ import avatar3 from "@/assets/avatar-3.jpg";
 import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
 import { Counter } from "@/components/Counter";
-import { projects, clients, stats, testimonials, awards, processSteps } from "@/lib/content";
+import { clients, stats, testimonials, awards, processSteps } from "@/lib/content";
 import { useEffect, useState } from "react";
+import { usePortfolio } from "@/hooks/use-portfolio";
+import { homeOrder } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,6 +27,7 @@ const avatars = [avatar1, avatar2, avatar3];
 
 function HomePage() {
   const [activeTest, setActiveTest] = useState(0);
+  const homeProjects = homeOrder(usePortfolio());
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -132,7 +135,7 @@ function HomePage() {
           </Reveal>
 
           <div className="grid md:grid-cols-12 gap-6 md:gap-8">
-            {projects.slice(0, 6).map((p, i) => (
+            {homeProjects.map((p, i) => (
               <Reveal key={p.slug} delay={i * 80} className={p.span}>
                 <a href={p.url ?? "/work"} target={p.url ? "_blank" : undefined} rel={p.url ? "noopener noreferrer" : undefined} className="group block">
                   <div className="relative overflow-hidden rounded-md border border-border bg-card aspect-[4/5]">
@@ -145,11 +148,6 @@ function HomePage() {
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-                    {p.award && (
-                      <span className="absolute top-4 left-4 glass rounded-full px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-accent">
-                        ★ {p.award}
-                      </span>
-                    )}
                     <div className="absolute bottom-0 inset-x-0 p-6 flex justify-between items-end">
                       <div>
                         <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-accent mb-2">{p.category}</p>

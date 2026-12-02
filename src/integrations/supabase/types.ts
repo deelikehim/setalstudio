@@ -63,6 +63,83 @@ export type Database = {
         }
         Relationships: []
       }
+      portfolio_projects: {
+        Row: {
+          category: string
+          client: string
+          created_at: string
+          home_position: number | null
+          id: string
+          image_url: string | null
+          is_published: boolean
+          project_type: string
+          slug: string
+          span: string
+          title: string
+          updated_at: string
+          url: string | null
+          work_position: number | null
+          year: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          client: string
+          created_at?: string
+          home_position?: number | null
+          id?: string
+          image_url?: string | null
+          is_published?: boolean
+          project_type?: string
+          slug: string
+          span?: string
+          title?: string
+          updated_at?: string
+          url?: string | null
+          work_position?: number | null
+          year?: string
+        }
+        Update: {
+          category?: string
+          client?: string
+          created_at?: string
+          home_position?: number | null
+          id?: string
+          image_url?: string | null
+          is_published?: boolean
+          project_type?: string
+          slug?: string
+          span?: string
+          title?: string
+          updated_at?: string
+          url?: string | null
+          work_position?: number | null
+          year?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          email: string | null
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
       scheduled_calls: {
         Row: {
           country_code: string | null

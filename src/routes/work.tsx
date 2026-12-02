@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { projects } from "@/lib/content";
+import { usePortfolio } from "@/hooks/use-portfolio";
+import { workOrder, type PortfolioItem } from "@/lib/portfolio";
 import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/work")({
@@ -14,15 +15,16 @@ export const Route = createFileRoute("/work")({
   component: WorkPage,
 });
 
-const filters = ["All", "Identity", "Website", "WebGL", "E-commerce"];
+const filters = ["All", "Website", "Logo", "Web App", "E-commerce", "Mobile App"];
 
 function WorkPage() {
   const [filter, setFilter] = useState("All");
   const [view, setView] = useState<"grid" | "list">("grid");
+  const projects = workOrder(usePortfolio());
 
-  const filtered = filter === "All" ? projects : projects.filter((p) => p.category.toLowerCase().includes(filter.toLowerCase()));
+  const filtered = filter === "All" ? projects : projects.filter((p) => `${p.type} ${p.category}`.toLowerCase().includes(filter.toLowerCase()));
 
-  const ProjectCard = ({ p, i }: { p: typeof projects[0]; i: number }) => {
+  const ProjectCard = ({ p, i }: { p: PortfolioItem; i: number }) => {
     const imageBlock = (
       <div className="relative overflow-hidden rounded-md border border-border bg-card aspect-[4/5]">
         <img src={p.image} alt={p.client} width={1200} height={1500} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -36,9 +38,6 @@ function WorkPage() {
         </div>
         {p.url && (
           <span className="absolute top-4 left-4 glass rounded-full px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-accent">Live preview</span>
-        )}
-        {p.award && (
-          <span className="absolute top-4 left-4 glass rounded-full px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-accent">★ {p.award}</span>
         )}
       </div>
     );
