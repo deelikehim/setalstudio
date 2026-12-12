@@ -1,14 +1,14 @@
-# SETAL Studio motion redesign
+# SETAL Studio immersive motion redesign
 
 ## What will change
-- Add a cinematic scroll progress indicator and restrained 3D movement to the existing dark, chromatic SETAL experience.
-- Upgrade shared section reveals so content rises, unfolds, and gains depth as it enters view across the homepage, work, services, studio, contact, and service-detail pages.
-- Give project and service tiles subtle perspective motion, layered image depth, and staggered entrances without changing their content or palette.
-- Add a lightweight scroll-responsive treatment to the homepage opening so its imagery and typography shift at different depths.
-- Keep motion reduced for visitors who request reduced motion and toned down on small screens.
+- Rework the site-wide identity into a polished blue, white, and yellow system, replacing the current violet/cyan/gold look while retaining SETAL's premium character.
+- Match the supplied type reference with expressive, heavy display lettering paired with a flowing handwritten italic accent.
+- Create a signature homepage scroll story: layers of a design project unfold from a brief into a structured composition, visual identity, and finished live website. Make the scene explorable with clear stage controls and meaningful motion—not a generic product animation.
+- Add coordinated scroll progress, dimensional section reveals, layered image depth, and restrained perspective to the homepage, work, services, studio, contact, and service-detail pages.
+- Keep the effects smooth, usable by touch, and accessible through reduced-motion and mobile fallbacks without changing business content.
 
 ## Technical details
-- Use CSS transforms, IntersectionObserver, and a shared scroll-progress element; no heavy 3D library or new dependency.
-- Preserve the existing semantic design tokens and static/Cloudflare-compatible rendering.
-- Repair the current portfolio-ordering test import that prevents the preview typecheck from passing, using the built-in Node test pattern already used in this project.
-- Verify the live preview at desktop and mobile sizes, including visible scroll/reveal states and console/build logs.
+- Use CSS transforms, IntersectionObserver, and a small shared scroll-progress system; avoid heavy 3D libraries and new dependencies.
+- Apply the new colors and type through shared design tokens and the existing root font-loading pattern; preserve static rendering and Cloudflare Worker compatibility.
+- Repair the portfolio-ordering test with the project's built-in Node test pattern so the current preview typecheck can pass.
+- Verify the scene and scroll behavior at desktop and mobile sizes, including reduced-motion behavior, preview logs, and the project's existing tests.
