@@ -1,4 +1,5 @@
-import { describe, it, expect } from "vitest";
+import assert from "node:assert/strict";
+import test from "node:test";
 import { homeOrder, workOrder } from "./portfolio";
 
 const items = [
@@ -7,11 +8,10 @@ const items = [
   { id: "c", homePosition: 1, workPosition: 2 },
 ];
 
-describe("portfolio ordering", () => {
-  it("homepage shows only placed items, first position first", () => {
-    expect(homeOrder(items).map((i) => i.id)).toEqual(["c", "a"]);
-  });
-  it("work page uses its own separate order", () => {
-    expect(workOrder(items).map((i) => i.id)).toEqual(["b", "c"]);
-  });
+test("homepage shows only placed items, first position first", () => {
+  assert.deepEqual(homeOrder(items).map((i) => i.id), ["c", "a"]);
+});
+
+test("work page uses its own separate order", () => {
+  assert.deepEqual(workOrder(items).map((i) => i.id), ["b", "c"]);
 });
